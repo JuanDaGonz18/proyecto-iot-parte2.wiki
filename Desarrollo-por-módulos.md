@@ -72,29 +72,65 @@ void leerPMS5003() {
 }
 ```
 
-### Sub-módulo 1.2 — Sensor BME280 (temperatura, humedad, presión)
+### Sub-módulo 1.2 — Sensores meteorológicos: DHT22 + BMP280 (temperatura, humedad, presión)
 
-El BME280 se comunica por I2C en la dirección `0x76`. La librería `Adafruit_BME280` abstrae la lectura. Se validan los rangos físicos antes de aceptar el dato.
+> **Decisión de diseño:** El diseño original contemplaba un BME280 para medir temperatura, humedad y presión en un único sensor I2C. Durante el desarrollo se presentaron dos fallas consecutivas de hardware con este componente (ver [Actas de reunión](Actas) y [Autoevaluación](Autoevaluacion)), por lo que se adoptó una solución equivalente con dos sensores disponibles: **DHT22** para temperatura y humedad, y **BMP280** para presión atmosférica. La combinación cubre exactamente las mismas tres variables meteorológicas y no afecta la lógica de fusión ni los requisitos del reto.
+
+#### DHT22 — Temperatura y humedad relativa
+
+El DHT22 utiliza un protocolo de comunicación propietario de un solo hilo de datos (1-Wire simplificado). Se comunica mediante el pin GPIO 4 del ESP32. Requiere una resistencia pull-up de 10 kΩ entre VCC y el pin de datos. La librería `DHT` de Adafruit abstrae la lectura.
+
+- Rango de temperatura: −40 °C a +80 °C (precisión ±0.5 °C)
+- Rango de humedad: 0–100 % HR (precisión ±2–5 %)
+- Tiempo de muestreo mínimo: 2 segundos entre lecturas
+
+#### BMP280 — Presión atmosférica y temperatura de respaldo
+
+El BMP280 se comunica por I2C en la dirección `0x76`. Mide presión atmosférica y temperatura. En este sistema solo se utiliza la presión; la temperatura del DHT22 tiene mayor precisión para variables ambientales.
+
+- Rango de presión: 300–1100 hPa (precisión ±1 hPa)
+- Librería: `Adafruit_BMP280`
 
 ```cpp
-void leerBME280() {
-  float t = bme.readTemperature();
-  float h = bme.readHumidity();
-  float p = bme.readPressure() / 100.0;
+// Librerías utilizadas
+#include <DHT.h>
+#include <Adafruit_BMP280.h>
 
-  // Validación: descartar lecturas fuera de rango físico
-  if (t > -40 && t < 85 && p > 300 && p < 1100) {
-    if (xSemaphoreTake(datosMutex, pdMS_TO_TICKS(10))) {
-      temperatura = t;
-      presion     = p;
-      humedad     = (!isnan(h) && h >= 0 && h <= 100) ? h : -1;
-      xSemaphoreGive(datosMutex);
-    }
+#define DHT_PIN  4
+#define DHT_TYPE DHT22
+DHT dht(DHT_PIN, DHT_TYPE);
+Adafruit_BMP280 bmp;
+
+void leerMeteorologicos() {
+  float t = dht.readTemperature();
+  float h = dht.readHumidity();
+  float p = bmp.readPressure() / 100.0f;
+
+  // Validación de rangos físicos
+  bool t_ok = !isnan(t) && t > -40.0f && t < 80.0f;
+  bool h_ok = !isnan(h) && h >= 0.0f  && h <= 100.0f;
+  bool p_ok = p > 300.0f && p < 1100.0f;
+
+  if (xSemaphoreTake(datosMutex, pdMS_TO_TICKS(10)) == pdTRUE) {
+    if (t_ok) temperatura = t;
+    if (h_ok) humedad     = h;
+    if (p_ok) presion     = p;
+    xSemaphoreGive(datosMutex);
   }
+  // Si la lectura es inválida, se conserva el último valor válido
 }
 ```
 
-> **Nota de diseño:** La validación de rango descarta los valores absurdos (e.g., 179 °C o presión negativa) observados durante pruebas por inestabilidades en el bus I2C. Si la lectura es inválida, el sistema conserva el último valor válido conocido.
+#### Conexión del DHT22
+
+| Pin DHT22 | Va a | Nota |
+|---|---|---|
+| VCC (pin 1) | 3.3V | — |
+| DATA (pin 2) | GPIO 4 | Resistencia 10 kΩ entre VCC y DATA |
+| NC (pin 3) | No conectar | — |
+| GND (pin 4) | GND | — |
+
+El BMP280 mantiene la misma conexión I2C del diseño original (SDA → GPIO 21, SCL → GPIO 22).
 
 ### Sub-módulo 1.3 — Sensor MQ-135 (gas)
 
@@ -299,7 +335,10 @@ void guardarHistorico() {
 
 | Fallo | Comportamiento del sistema |
 |---|---|
-| BME280 no detectado al inicio | El sistema bloquea el arranque y muestra error en OLED hasta que el sensor responda |
-| Lectura de BME280 fuera de rango | Se descarta la lectura y se conserva el último valor válido |
+| BMP280 no detectado al inicio | El sistema bloquea el arranque y muestra error en OLED hasta que el sensor responda |
+| Lectura de DHT22 inválida (`isnan`) | Se descarta la lectura y se conserva el último valor válido de temperatura y humedad |
+| Lectura de BMP280 fuera de rango | Se descarta y se conserva el último valor válido de presión |
 | PMS5003 sin datos | La variable `pms_ok = false` se refleja en el OLED y en el dashboard; el sistema sigue operando |
 | MQ-135 lectura ADC errática | El valor se actualiza en cada ciclo; no hay validación de rango (limitación identificada) |
+
+> **Nota histórica:** El diseño original usaba un BME280. Durante el desarrollo se presentaron dos fallas consecutivas de ese componente (módulo incorrecto entregado por el proveedor el 14/04 y falla del módulo correcto el 16/04). La solución adoptada el 18/04 fue usar DHT22 + BMP280, que cubre las mismas variables. Ver [Actas de reunión](Actas) para el detalle completo.
