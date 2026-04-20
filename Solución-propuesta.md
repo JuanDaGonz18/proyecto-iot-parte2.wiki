@@ -188,10 +188,11 @@ FreeRTOS Task    Sensores     Variables     Loop principal    WebServer     Clie
                                                        │ Alarma cont. │
                                                        └──────────────┘
 ```
-
----
 ### 4.4 Diagrama de Componentes
 <img width="1239" height="534" alt="diagram-export-4-19-2026-7_27_02-PM" src="https://github.com/user-attachments/assets/7984f85d-cccc-480e-8216-1f6ead7da2df" />
+
+---
+
 
 ## 5. Esquemático de hardware
 
