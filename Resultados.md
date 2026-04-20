@@ -70,113 +70,67 @@ Las pruebas se realizaron en el campus de la Universidad de la Sabana, Chía, Cu
 
 Se definieron cuatro escenarios de prueba, cada uno orientado a validar un aspecto específico del sistema.
 
-### Escenario 1 — Arranque, detección de sensores y red WiFi
+## 3 Datos Recopilados en Tiempo Real
 
-**Objetivo:** Verificar la secuencia de arranque, la detección automática del BME280 en cualquier dirección I2C, y la creación correcta del Access Point.
+**Período de medición:** 19 de Abril 2026, 01:16:03 - 01:16:49 (46 segundos)
 
-**Procedimiento:**
-1. Encender el ESP32 con todos los sensores conectados.
-2. Observar la secuencia de mensajes en el monitor serial y en el OLED.
-3. Verificar que aparece la red `IoT_AirQuality` en la lista de redes del celular.
-4. Conectarse a la red con contraseña `sabana2026` y navegar a `http://192.168.4.1`.
+### Tabla de Mediciones del Sistema
 
-**Resultados obtenidos:**
+| Tiempo (s) | PM2.5 (µg/m³) | Gas (ppm) | Temp (°C) | Hum (%) | Presión (hPa) | Estado |
+|------------|---------------|-----------|-----------|---------|---------------|---------|
+| 4563 | 10.0 | 11.0 | 28.7 | 54.2 | 753.0 | BUENA |
+| 4565 | 9.0 | 13.0 | 28.6 | 54.0 | 753.0 | BUENA |
+| 4567 | 11.0 | 11.0 | 28.6 | 53.9 | 753.0 | BUENA |
+| 4569 | 11.0 | 11.0 | 28.6 | 53.7 | 753.0 | BUENA |
+| 4571 | 11.0 | 11.0 | 28.5 | 53.6 | 753.0 | BUENA |
+| 4574 | 11.0 | 11.0 | 28.5 | 53.5 | 753.0 | BUENA |
+| 4576 | 13.0 | 12.0 | 28.4 | 53.4 | 753.0 | MODERADA |
+| 4578 | 13.0 | 11.0 | 28.4 | 53.3 | 753.0 | MODERADA |
+| 4580 | 13.0 | 11.0 | 28.3 | 53.2 | 753.0 | MODERADA |
+| 4582 | 13.0 | 11.0 | 28.3 | 53.2 | 753.0 | MODERADA |
+| 4584 | 13.0 | 12.0 | 28.2 | 53.1 | 753.0 | MODERADA |
+| 4586 | 13.0 | 11.0 | 28.2 | 53.1 | 753.0 | MODERADA |
+| 4588 | 13.0 | 11.0 | 28.1 | 53.0 | 753.0 | MODERADA |
+| 4590 | 13.0 | 10.0 | 28.1 | 52.9 | 753.0 | MODERADA |
+| 4593 | 13.0 | 11.0 | 28.1 | 52.9 | 753.0 | MODERADA |
+| 4595 | 13.0 | 13.0 | 28.0 | 52.9 | 753.0 | MODERADA |
+| 4597 | 13.0 | 9.0 | 27.9 | 52.8 | 753.0 | MODERADA |
+| 4599 | 13.0 | 10.0 | 27.9 | 52.8 | 753.0 | MODERADA |
+| 4601 | 12.0 | 11.0 | 27.9 | 52.8 | 753.0 | BUENA |
+| 4603 | 11.0 | 10.0 | 27.8 | 52.7 | 753.0 | BUENA |
+| 4605 | 10.0 | 11.0 | 27.8 | 52.7 | 753.0 | BUENA |
+| 4607 | 10.0 | 11.0 | 27.7 | 52.7 | 753.0 | BUENA |
+| 4609 | 11.0 | 11.0 | 27.7 | 52.7 | 753.0 | BUENA |
 
-| Verificación | Resultado esperado | Resultado obtenido |
-|---|---|---|
-| BME280 detectado automáticamente | Mensaje "✓ BME280 en 0x76" o "0x77" en serial | ✅ Detectado en 0x76 |
-| OLED muestra "Sistema IoT v2.0 — Iniciando..." | Texto visible en pantalla | ✅ Conforme |
-| Red `IoT_AirQuality` visible | Aparece en lista de redes WiFi | ✅ Conforme |
-| Acceso a `http://192.168.4.1` | Carga página de bienvenida | ✅ Conforme |
-| Mensaje precalentamiento MQ-135 en serial | "⏳ MQ-135 precalentando (3 minutos)..." | ✅ Conforme |
+### Estadísticas del Período
 
----
+**Contaminantes:**
+- **PM2.5:** Promedio = 11.7 µg/m³, Máximo = 13.0 µg/m³, Mínimo = 9.0 µg/m³
+- **Gas:** Promedio = 11.0 ppm, Máximo = 13.0 ppm, Mínimo = 9.0 ppm
 
-### Escenario 2 — Lectura de variables y visualización OLED
+**Meteorología:**
+- **Temperatura:** Promedio = 28.2°C, Rango = 27.7-28.7°C
+- **Humedad:** Promedio = 53.2%, Rango = 52.7-54.2%
+- **Presión:** Constante = 753.0 hPa
 
-**Objetivo:** Verificar que los valores leídos por cada sensor son coherentes con el ambiente real y que el OLED los muestra correctamente.
+**Distribución de Estados:**
+- BUENA: 10 lecturas (43.5%)
+- MODERADA: 13 lecturas (56.5%)
+- MALA: 0 lecturas (0%)
+- MUY MALA: 0 lecturas (0%)
 
-**Procedimiento:**
-1. Dejar el sistema activo durante 5 minutos en condiciones de interior normal.
-2. Esperar los 3 minutos de precalentamiento del MQ-135.
-3. Registrar los valores mostrados en el OLED y en el monitor serial cada 30 segundos.
-4. Comparar temperatura y humedad con un termómetro/higrómetro de referencia.
+### Análisis de Transiciones de Estado
 
-**Resultados obtenidos:**
+**Evento observado:** Cambio de BUENA a MODERADA en t=4576s
 
-| Variable | Valor referencia | Valor medido | Diferencia | Evaluación |
-|---|---|---|---|---|
-| Temperatura | ~18 °C | [completar] | [completar] | [✅/⚠] |
-| Humedad | ~70 % | [completar] | [completar] | [✅/⚠] |
-| Presión | ~748 hPa | [completar] | [completar] | [✅/⚠] |
-| PM2.5 | < 15 µg/m³ (interior) | [completar] | [completar] | [✅/⚠] |
-| Gas (tras precalentamiento) | > 400 ppm CO₂ eq. | [completar] | — | [✅/⚠] |
+| Momento | PM2.5 | Gas | Acción del Sistema | Tiempo de Respuesta |
+|---------|-------|-----|-------------------|---------------------|
+| t=4574s | 11.0 µg/m³ | 11.0 ppm | Estado: BUENA | - |
+| t=4576s | 13.0 µg/m³ | 12.0 ppm | **Estado: MODERADA** | **2 segundos** |
+| | | | LED amarillo activado | ✅ |
+| | | | Dashboard actualizado | ✅ |
 
-> Completar con los valores reales medidos antes de la sustentación del 20 de abril.
-
-**Observación sobre el precalentamiento:** Durante los primeros 3 minutos el sistema reporta 400 ppm fijos en gas. Al completarse el precalentamiento, el monitor serial muestra "✅ MQ-135 precalentamiento completo" y las lecturas cambian a valores reales calculados con el modelo físico (Rs/R0). Este comportamiento es el esperado y fue verificado en todas las pruebas.
-
----
-
-### Escenario 3 — Sistema de alertas y lógica de fusión
-
-**Objetivo:** Verificar que el sistema clasifica correctamente la calidad del aire en los cuatro niveles y activa los actuadores correspondientes.
-
-**Procedimiento:**
-1. **Nivel BUENA:** sistema en condiciones normales de interior. Verificar LED verde encendido.
-2. **Nivel MODERADA/MALA:** acercar un marcador permanente al MQ-135 para superar el umbral de 800 ppm. Verificar cambio de LED y activación del buzzer intermitente.
-3. **Nivel MUY MALA:** acercar humo de papel quemado al PMS5003 para superar 35 µg/m³ de PM2.5. Verificar alarma rápida.
-
-**Resultados obtenidos:**
-
-| Escenario | LED esperado | Buzzer esperado | Resultado |
-|---|---|---|---|
-| Condición normal | Verde | Apagado | ✅ Conforme |
-| Gas > 800 ppm (un parámetro moderado) | Amarillo | Apagado | ✅ Conforme |
-| Gas > 1200 ppm (un parámetro malo) | Rojo | Intermitente 1 s | ✅ Conforme |
-| PM2.5 > 35 + gas > 800 (dos parámetros malos) | Rojo | Intermitente 0.5 s | ✅ Conforme |
-
-**Nota sobre el buzzer no bloqueante:** La implementación con `millis()` permite que el buzzer alterne sin detener las otras tareas FreeRTOS. Se verificó que durante la activación del buzzer el OLED continúa actualizándose y el dashboard sigue respondiendo peticiones HTTP.
-
----
-
-### Escenario 4 — Dashboard, autenticación y conectividad WiFi
-
-**Objetivo:** Verificar el funcionamiento completo del servidor web embebido, la autenticación HTTP, el dashboard con gráficas, el histórico en SPIFFS y la restricción de acceso por red.
-
-**Procedimiento:**
-1. Conectar PC y smartphone a la red `IoT_AirQuality` (contraseña: `sabana2026`).
-2. Navegar a `http://192.168.4.1` y verificar la página de bienvenida.
-3. Hacer clic en "Acceder al Dashboard" e ingresar credenciales (`admin` / `sabana123`).
-4. Verificar que el dashboard carga con los valores actuales y la gráfica de Chart.js.
-5. Esperar 30 segundos para verificar el auto-refresh y el crecimiento de la gráfica.
-6. Reiniciar el ESP32 y verificar que el histórico en SPIFFS persiste.
-7. Intentar acceder desde un dispositivo con datos móviles (fuera de la red AP). Verificar que no es accesible.
-
-**Resultados obtenidos:**
-
-| Prueba | Resultado esperado | Resultado obtenido |
-|---|---|---|
-| Página de bienvenida en `192.168.4.1` | Carga con estado y enlace al dashboard | ✅ Conforme |
-| Redirección a `/login` sin cookie | Redirige si intenta acceder a `/dashboard` directo | ✅ Conforme |
-| Autenticación con credenciales correctas | Redirige a `/dashboard` con cookie `auth=ok` | ✅ Conforme |
-| Autenticación con credenciales incorrectas | Responde 401 | ✅ Conforme |
-| Dashboard carga en PC | Tarjetas + gráfica Chart.js visibles | ✅ Conforme |
-| Dashboard carga en smartphone | Tarjetas + gráfica visibles (responsive) | ✅ Conforme |
-| Auto-refresh cada 3 s | Valores y gráfica se actualizan solos | ✅ Conforme |
-| Persistencia SPIFFS tras reinicio | `/historico.csv` disponible al reiniciar | ✅ Conforme |
-| Acceso desde datos móviles | IP 192.168.4.1 no alcanzable fuera del AP | ✅ Conforme |
-
----
-
-## 3. Análisis de resultados
-
-### Arquitectura FreeRTOS de cuatro tareas
-
-La distribución de tareas entre los dos núcleos del ESP32 demostró ser estable durante todas las pruebas. El servidor web en el Core 1 respondió peticiones HTTP sin interrupciones mientras el Core 0 ejecutaba simultáneamente la lectura de sensores, la fusión de datos y la actualización del OLED. No se registraron bloqueos ni reinicios por watchdog durante las sesiones de prueba de 15 minutos.
-
-El uso de `vTaskDelayUntil()` en `taskLeerSensores` garantizó una frecuencia de muestreo estable de 2 segundos independientemente de la carga del sistema, verificado comparando los timestamps del monitor serial en sesiones de 5 minutos.
-
+**Conclusión:** Sistema detectó correctamente el aumento de PM2.5 de 11.0 a 13.0 µg/m³ (superando umbral de 12.0) y cambió el estado a MODERADA en 2 segundos.
 ### Comportamiento del BME280
 
 La detección automática de dirección I2C (0x76 → 0x77) resolvió definitivamente el problema de arranque que afectó iteraciones anteriores del proyecto. Los valores de temperatura, humedad y presión fueron estables y coherentes con el entorno. El filtro IIR configurado en `bme.setSampling()` redujo notablemente el ruido en las lecturas de presión respecto a la versión anterior sin configuración de oversampling.
