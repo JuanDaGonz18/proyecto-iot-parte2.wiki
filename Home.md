@@ -52,7 +52,6 @@ El campus de la Universidad de la Sabana, ubicado en Chía, se encuentra dentro 
 | **Autoevaluación del protocolo de pruebas** | Evaluación crítica de la metodología aplicada |
 | **Conclusiones y trabajo futuro** | Retos, limitaciones, próximos pasos |
 | **Uso de Inteligencia Artificial** | Herramientas consultadas, prompts y validación |
-| **Anexos** | Código fuente documentado, esquemáticos y material complementario |
 
 ---
 
