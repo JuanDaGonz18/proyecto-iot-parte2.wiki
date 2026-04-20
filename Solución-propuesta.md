@@ -111,33 +111,8 @@
 
 
 ### 4.2 Diagrama de secuencia — Flujo principal
+<img width="1291" height="1126" alt="diagram-export-4-19-2026-8_34_16-PM" src="https://github.com/user-attachments/assets/0fa7fc48-c16c-4066-b981-4af092b7562e" />
 
-```
-FreeRTOS Task    Sensores     Variables     Loop principal    WebServer     Cliente (LAN)
-      │               │           globales        │               │               │
-      │──leerPMS()───►│               │            │               │               │
-      │◄──pm25_ugm3───│               │            │               │               │
-      │──leerBME()───►│               │            │               │               │
-      │◄──temp,hum,p──│               │            │               │               │
-      │──leerMQ()────►│               │            │               │               │
-      │◄──gas_ppm─────│               │            │               │               │
-      │───────────────────────────────►            │               │               │
-      │           escribe vars globales            │               │               │
-      │               │               │            │               │               │
-      │               │               │◄───────────│               │               │
-      │               │               │  lee vars  │               │               │
-      │               │               │            │──evaluar()────►               │
-      │               │               │            │──activarAlertas()             │
-      │               │               │            │──actualizarOLED()             │
-      │               │               │            │──guardarHistorico()           │
-      │               │               │            │               │               │
-      │               │               │            │               │◄──GET /───────│
-      │               │               │            │               │──sirve HTML──►│
-      │               │               │            │               │◄──GET /datos──│
-      │               │               │            │               │──sirve JSON──►│
-      │               │               │            │               │◄──POST /alarma/off
-      │               │               │            │◄──apaga buzzer│               │
-```
 
 ### 4.3 Diagrama de estados — Calidad del aire
 
