@@ -37,30 +37,8 @@
 
 
 ### Diagrama de bloques — Software
+<img width="935" height="1097" alt="diagram-export-4-19-2026-10_47_36-PM" src="https://github.com/user-attachments/assets/ad8883d0-d8c5-43ad-b0d6-d2605b5bec79" />
 
-```
-┌──────────────────────────────────────────────────────┐
-│                   FIRMWARE ESP32                     │
-│                                                      │
-│  ┌─────────────────┐    ┌──────────────────────────┐ │
-│  │  FreeRTOS Task  │    │     Loop principal        │ │
-│  │  (sensorTask)   │    │                          │ │
-│  │                 │    │  ┌────────────────────┐  │ │
-│  │  leerPMS5003()  │    │  │  evaluarCalidad()  │  │ │
-│  │  leerBME280()   │───►│  │  activarAlertas()  │  │ │
-│  │  leerMQ135()    │    │  │  actualizarOLED()  │  │ │
-│  │                 │    │  │  guardarHistorico()│  │ │
-│  │  (cada 2 s)     │    │  └────────────────────┘  │ │
-│  └─────────────────┘    │                          │ │
-│                          │  ┌────────────────────┐  │ │
-│                          │  │   WebServer HTTP   │  │ │
-│                          │  │   GET  /           │  │ │
-│                          │  │   GET  /datos      │  │ │
-│                          │  │   POST /alarma/off │  │ │
-│                          │  └────────────────────┘  │ │
-│                          └──────────────────────────┘ │
-└──────────────────────────────────────────────────────┘
-```
 
 ---
 
