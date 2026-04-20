@@ -15,7 +15,7 @@ El sistema integra múltiples sensores ambientales —material particulado fino 
 
 ## Motivación y justificación
 
-La calidad del aire en Colombia representa una amenaza creciente para la salud pública. Estimaciones recientes indican que entre 15 000 y 20 000 muertes anuales en el país podrían estar asociadas a la exposición prolongada a contaminantes atmosféricos [1]. Un estudio de la CAR reveló que la actividad industrial es responsable de más del 50 % de las partículas PM10 en la región Sabana Centro–Bogotá, en concentraciones que superan los umbrales de riesgo establecidos [2]. La exposición prolongada a estos contaminantes representa una amenaza directa especialmente para poblaciones vulnerables [3].
+La calidad del aire en Colombia representa una amenaza creciente para la salud pública. Estimaciones recientes indican que entre 15 000 y 20 000 muertes anuales en el país podrían estar asociadas a la exposición prolongada a contaminantes atmosféricos [1]. Un estudio de la CAR reveló que la actividad industrial es responsable de más del 50 % de las partículas PM10 en la región Sabana Centro–Bogotá, en concentraciones que superan los umbrales de riesgo establecidos [2]. La exposición prolongada a estos contaminantes representa una amenaza directa, especialmente para poblaciones vulnerables [3].
 
 El campus de la Universidad de la Sabana, ubicado en Chía, se encuentra dentro de esta zona de influencia. A pesar de ello, no cuenta con un sistema de monitoreo continuo y accesible para su comunidad. Este vacío tecnológico justifica la implementación de un sistema IoT distribuido y de bajo costo que permita:
 
@@ -34,17 +34,17 @@ El campus de la Universidad de la Sabana, ubicado en Chía, se encuentra dentro 
 ## Equipo de trabajo
 
 | Integrante | Rol principal |
-|---|---|
-| Juan David González |  |
-| Jorge Luis Alarcón |  |
-| Jaime Andrés Olarte |  |
+|------------|--------------|
+| Juan David González | Investigación, estructura base y creación de la Wiki, cableado y montaje final del prototipo |
+| Jorge Luis Alarcón | Investigación, desarrollo del firmware (WiFi, servidor web, dashboard), cableado y montaje final del prototipo |
+| Jaime Andrés Olarte | Diagramas UML y de bloques, revisión y edición de la Wiki, producción y edición del video demostrativo |
 
 ---
 
 ## Estructura de la documentación
 
 | Página | Contenido |
-|---|---|
+|--------|----------|
 | **Home** | Resumen, motivación, equipo y estructura *(esta página)* |
 | **Solución propuesta** | Restricciones de diseño, arquitectura, UML, esquemático |
 | **Desarrollo por módulos** | Descripción técnica de cada módulo software y hardware |
