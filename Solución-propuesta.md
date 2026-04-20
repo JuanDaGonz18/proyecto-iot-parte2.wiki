@@ -33,27 +33,8 @@
 ## 2. Arquitectura propuesta
 
 ### Diagrama de bloques — Hardware
+<img width="894" height="880" alt="diagram-export-4-19-2026-9_41_16-PM" src="https://github.com/user-attachments/assets/d0a39d3a-332a-475c-9a87-63255d85b1b9" />
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                        NODO IoT                             │
-│                                                             │
-│  [PMS5003]──UART──►│                    │──I2C──►[OLED]    │
-│  [BME280] ──I2C───►│      ESP32         │──GPIO─►[LED V]   │
-│  [MQ-135] ──ADC───►│   (WiFi + CPU)     │──GPIO─►[LED A]   │
-│                     │                    │──GPIO─►[LED R]   │
-│                     │                    │──GPIO─►[BUZZER]  │
-│                     │                    │──WiFi─►[WLAN]    │
-└─────────────────────────────────────────────────────────────┘
-                                │
-                           WiFi (LAN)
-                                │
-                    ┌───────────▼───────────┐
-                    │   TABLERO DE CONTROL   │
-                    │  (navegador web, LAN)  │
-                    │  PC / Smartphone       │
-                    └───────────────────────┘
-```
 
 ### Diagrama de bloques — Software
 
