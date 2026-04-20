@@ -35,9 +35,9 @@ El campus de la Universidad de la Sabana, ubicado en Chía, se encuentra dentro 
 
 | Integrante | Rol principal |
 |------------|--------------|
-| Juan David González | Investigación, estructura base y creación de la Wiki, cableado y montaje final del prototipo |
+| Juan David González | Investigación, estructura base y creación de la Wiki, ayuda con el cableado, revisión y edición de la Wiki, producción y edición del video demostrativo |
 | Jorge Luis Alarcón | Investigación, desarrollo del firmware (WiFi, servidor web, dashboard), cableado y montaje final del prototipo |
-| Jaime Andrés Olarte | Diagramas UML y de bloques, revisión y edición de la Wiki, producción y edición del video demostrativo |
+| Jaime Andrés Olarte | Diagramas UML y de bloques |
 
 ---
 
