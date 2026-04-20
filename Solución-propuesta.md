@@ -115,35 +115,9 @@
 
 
 ### 4.3 Diagrama de estados — Calidad del aire
+<img width="1141" height="852" alt="diagram-export-4-19-2026-9_30_22-PM" src="https://github.com/user-attachments/assets/110de3cd-1d16-44b4-b153-7aed14d7eded" />
 
-```
-        ┌──────────────┐
-        │   INICIO     │
-        └──────┬───────┘
-               │
-               ▼
-        ┌──────────────┐   PM2.5 > 12 o Gas > 70     ┌──────────────┐
-        │    BUENA     │──────────────────────────────►│  MODERADA    │
-        │  LED Verde   │                               │ LED Amarillo │
-        └──────────────┘◄──────────────────────────────└──────────────┘
-               ▲          condiciones normales                │
-               │                                             │ PM2.5 > 35 + gas_leve
-               │                                             │ o múltiples factores
-               │                                             ▼
-               │                                      ┌──────────────┐
-               │         condiciones normales          │    MALA      │
-               │◄──────────────────────────────────────│ LED Rojo +   │
-               │                                       │ Buzzer breve │
-               │                                       └──────┬───────┘
-               │                                             │ PM2.5 > 55
-               │                                             │ o Gas > 300
-               │                                             ▼
-               │                                      ┌──────────────┐
-               │         condiciones normales          │  MUY MALA   │
-               └───────────────────────────────────────│ LED Rojo +   │
-                                                       │ Alarma cont. │
-                                                       └──────────────┘
-```
+
 ### 4.4 Diagrama de Componentes
 <img width="1239" height="534" alt="diagram-export-4-19-2026-7_27_02-PM" src="https://github.com/user-attachments/assets/7984f85d-cccc-480e-8216-1f6ead7da2df" />
 
