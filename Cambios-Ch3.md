@@ -28,23 +28,24 @@ El Challenge #3 **no reemplaza** el Ch2: lo extiende. Todo lo construido (ESP32,
 
 ## Arquitectura completa Ch3
 
-
+```text
 [Sensores]
-│
+   │
 [ESP32] ──── WiFi AP (tablero local) ──── Navegador en WLAN local
-│
+   │
 MQTT puerto 1883
-│
+   │
 [Raspberry Pi — Gateway IoT]
-├── Mosquitto (broker MQTT local)
-├── SQLite (base de datos local)
-├── Script Python (suscriptor MQTT → SQLite → Ubidots)
-└── Módulo IA (API Gemini/ChatGPT → predicción / recomendación)
-│
+ ├── Mosquitto (broker MQTT local)
+ ├── SQLite (base de datos local)
+ ├── Script Python (suscriptor MQTT → SQLite → Ubidots)
+ └── Módulo IA (API Gemini/ChatGPT → predicción / recomendación)
+   │
 MQTT sobre Internet (broker Ubidots)
-│
+   │
 [Ubidots — plataforma IoT en la nube]
-└── Dashboard global (accesible desde cualquier parte de Colombia)
+ └── Dashboard global (accesible desde cualquier parte de Colombia)
+```
 ---
 
 ## Cambios por integrante
